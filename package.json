@@ -1,0 +1,17 @@
+{
+  "name": "classroom-booking-api",
+  "version": "1.0.0",
+  "description": "本地培训教室预约 JSON API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init": "node scripts/init-db.js",
+    "seed": "node scripts/seed-data.js",
+    "setup": "node scripts/init-db.js && node scripts/seed-data.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "date-fns": "^2.30.0"
+  }
+}
