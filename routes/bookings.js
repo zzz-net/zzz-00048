@@ -3,6 +3,7 @@ const { run, get, all, runTransaction } = require('../utils/db');
 const { validateBookingTime, validateCapacity } = require('../utils/validators');
 const { checkConflicts, logAudit, getClientIp } = require('../utils/booking-utils');
 const { bookingStatus, roles, auditActions } = require('../config');
+const { triggerWebhooks } = require('../utils/webhook');
 
 const router = express.Router();
 
@@ -447,6 +448,15 @@ router.post('/:id/cancel', async (req, res) => {
       `取消预约，原因：${cancel_reason || '未填写'}`,
       getClientIp(req)
     );
+
+    const classroom = await get('SELECT name FROM classrooms WHERE id = ?', [booking.classroom_id]);
+    triggerWebhooks(id, 'cancel', {
+      classroom_name: classroom ? classroom.name : '',
+      new_status: bookingStatus.CANCELLED,
+      operator: user.name,
+      operator_id: user.id,
+      title: booking.title
+    }).catch(err => console.error('Webhook 发送失败:', err));
     
     res.json({
       success: true,

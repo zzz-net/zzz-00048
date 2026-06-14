@@ -1,0 +1,32 @@
+Listener on :9999
+READY
+=== WEBHOOK RECEIVED ===
+Method: GET
+URL: /
+Headers: {"host":"localhost:9999","user-agent":"Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.20348; zh-CN) PowerShell/7.6.2","accept-encoding":"gzip, deflate, br"}
+Body: 
+=========================
+=== WEBHOOK RECEIVED ===
+Method: POST
+URL: /webhook-prod
+Headers: {"content-type":"application/json","content-length":"201","host":"localhost:9999","connection":"keep-alive"}
+Body: {"booking_id":"18","classroom_name":"会议室C","new_status":"approved","operator":"钱七","operator_id":5,"timestamp":"2026-06-14T04:26:09.563Z","event_type":"approve","title":"Webhook测试预约"}
+=========================
+=== WEBHOOK RECEIVED ===
+Method: POST
+URL: /webhook-test
+Headers: {"content-type":"application/json","content-length":"201","host":"localhost:9999","connection":"keep-alive"}
+Body: {"booking_id":"18","classroom_name":"会议室C","new_status":"approved","operator":"钱七","operator_id":5,"timestamp":"2026-06-14T04:26:09.585Z","event_type":"approve","title":"Webhook测试预约"}
+=========================
+=== WEBHOOK RECEIVED ===
+Method: POST
+URL: /webhook-prod
+Headers: {"content-type":"application/json","content-length":"195","host":"localhost:9999","connection":"keep-alive"}
+Body: {"booking_id":"19","classroom_name":"多功能厅","new_status":"rejected","operator":"赵六","operator_id":4,"timestamp":"2026-06-14T04:26:18.909Z","event_type":"reject","title":"驳回测试"}
+=========================
+=== WEBHOOK RECEIVED ===
+Method: POST
+URL: /webhook-test
+Headers: {"content-type":"application/json","content-length":"195","host":"localhost:9999","connection":"keep-alive"}
+Body: {"booking_id":"19","classroom_name":"多功能厅","new_status":"rejected","operator":"赵六","operator_id":4,"timestamp":"2026-06-14T04:26:18.940Z","event_type":"reject","title":"驳回测试"}
+=========================

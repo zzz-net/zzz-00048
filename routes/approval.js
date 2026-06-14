@@ -2,6 +2,7 @@ const express = require('express');
 const { run, get } = require('../utils/db');
 const { checkConflicts, logAudit, getClientIp } = require('../utils/booking-utils');
 const { bookingStatus, roles, auditActions } = require('../config');
+const { triggerWebhooks } = require('../utils/webhook');
 
 const router = express.Router();
 
@@ -70,6 +71,15 @@ router.post('/:id/approve', async (req, res) => {
       `审批通过，备注：${approval_comment || '无'}`,
       getClientIp(req)
     );
+
+    const classroom = await get('SELECT name FROM classrooms WHERE id = ?', [booking.classroom_id]);
+    triggerWebhooks(id, 'approve', {
+      classroom_name: classroom ? classroom.name : '',
+      new_status: bookingStatus.APPROVED,
+      operator: user.name,
+      operator_id: user.id,
+      title: booking.title
+    }).catch(err => console.error('Webhook 发送失败:', err));
     
     res.json({
       success: true,
@@ -140,6 +150,15 @@ router.post('/:id/reject', async (req, res) => {
       `审批驳回，原因：${rejection_reason}`,
       getClientIp(req)
     );
+
+    const classroom = await get('SELECT name FROM classrooms WHERE id = ?', [booking.classroom_id]);
+    triggerWebhooks(id, 'reject', {
+      classroom_name: classroom ? classroom.name : '',
+      new_status: bookingStatus.REJECTED,
+      operator: user.name,
+      operator_id: user.id,
+      title: booking.title
+    }).catch(err => console.error('Webhook 发送失败:', err));
     
     res.json({
       success: true,

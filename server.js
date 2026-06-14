@@ -8,6 +8,8 @@ const userRoutes = require('./routes/users');
 const bookingRoutes = require('./routes/bookings');
 const approvalRoutes = require('./routes/approval');
 const auditRoutes = require('./routes/audit');
+const maintenanceRoutes = require('./routes/maintenance');
+const webhookRoutes = require('./routes/webhooks');
 const { closeDb } = require('./utils/db');
 
 const app = express();
@@ -33,6 +35,8 @@ app.use('/api/users', authenticate, userRoutes);
 app.use('/api/bookings', authenticate, bookingRoutes);
 app.use('/api/bookings', authenticate, approvalRoutes);
 app.use('/api/audit', authenticate, auditRoutes);
+app.use('/api/maintenance', authenticate, maintenanceRoutes);
+app.use('/api/webhooks', authenticate, webhookRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
@@ -79,6 +83,23 @@ const server = app.listen(config.port, () => {
   console.log('');
   console.log('  GET    /api/audit               - 审计日志');
   console.log('  GET    /api/audit/export        - 导出审计(审批人)');
+  console.log('');
+  console.log('  维护窗口接口 (审批人管理):');
+  console.log('  GET    /api/maintenance          - 维护窗口列表');
+  console.log('  GET    /api/maintenance/:id      - 维护窗口详情');
+  console.log('  POST   /api/maintenance          - 创建维护窗口(审批人)');
+  console.log('  PUT    /api/maintenance/:id      - 更新维护窗口(审批人)');
+  console.log('  DELETE /api/maintenance/:id      - 删除维护窗口(审批人)');
+  console.log('');
+  console.log('  Webhook 接口 (审批人管理):');
+  console.log('  GET    /api/webhooks/configs     - Webhook配置列表');
+  console.log('  GET    /api/webhooks/configs/:id - Webhook配置详情');
+  console.log('  POST   /api/webhooks/configs    - 创建Webhook配置(审批人)');
+  console.log('  PUT    /api/webhooks/configs/:id - 更新Webhook配置(审批人)');
+  console.log('  DELETE /api/webhooks/configs/:id - 删除Webhook配置(审批人)');
+  console.log('  GET    /api/webhooks/logs        - Webhook发送日志');
+  console.log('  GET    /api/webhooks/logs/:id   - Webhook日志详情');
+  console.log('  POST   /api/webhooks/logs/:id/retry - 重发Webhook(审批人)');
   console.log('========================================');
 });
 
